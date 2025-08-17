@@ -1,0 +1,323 @@
+className: TestTC01
+Class: TestTC01
+Method: TestTC01_foo
+bb1 : [PRED] []
+int a;
+int b;
+int c;
+int d;
+boolean z;
+a = 5;
+b = 6;
+z = true;
+d = 7;
+[SUCC] [bb2 ]
+
+bb2 : [PRED] [bb1 ]
+z
+[SUCC] [bb4 bb3 ]
+
+bb3 : [PRED] [bb2 ]
+[SUCC] [bb5 ]
+
+bb5 : [PRED] [bb3 ]
+c = a + b;
+d = c + a;
+[SUCC] [bb6 ]
+
+bb6 : [PRED] [bb5 ]
+[SUCC] [bb4 ]
+
+bb4 : [PRED] [bb2 bb6 ]
+return d;
+[SUCC] []
+
+$$$ Method TC01_main
+***bb0***
+In[i]: {}
+0: {}
+1: {}
+2: {res=TOP}
+out[i]: {}
+curr:   {res=TOP}
+3: {res=TOP}
+out[i]: {}
+curr:   {res=TOP}
+4: {res=TOP}
+out[i]: {}
+curr:   {res=TOP}
+5: {res=TOP}
+out[i]: {}
+curr:   {res=TOP}
+out: {res=TOP}
+
+***bb0***
+In[i]: {res=TOP}
+0: {res=TOP}
+out[i]: {}
+curr:   {res=TOP}
+1: {res=TOP}
+out[i]: {}
+curr:   {res=TOP}
+2: {res=TOP}
+3: {res=TOP}
+4: {res=TOP}
+5: {res=TOP}
+out: {res=TOP}
+
+***bb0***
+In[i]: {res=TOP}
+0: {res=TOP}
+1: {res=TOP}
+2: {res=TOP}
+3: {res=TOP}
+4: {res=TOP}
+5: {res=TOP}
+out: {res=TOP}
+
+$$$ Method TestTC01_foo
+***bb1***
+In[i]: {}
+0: {}
+1: {a=TOP}
+out[i]: {}
+curr:   {a=TOP}
+2: {a=TOP, b=TOP}
+out[i]: {}
+curr:   {a=TOP, b=TOP}
+3: {a=TOP, b=TOP, c=TOP}
+out[i]: {}
+curr:   {a=TOP, b=TOP, c=TOP}
+4: {a=TOP, b=TOP, c=TOP, d=TOP}
+out[i]: {}
+curr:   {a=TOP, b=TOP, c=TOP, d=TOP}
+5: {a=TOP, b=TOP, c=TOP, d=TOP}
+out[i]: {}
+curr:   {a=TOP, b=TOP, c=TOP, d=TOP}
+Primary Expression
+6: {a=5, b=TOP, c=TOP, d=TOP}
+out[i]: {}
+curr:   {a=5, b=TOP, c=TOP, d=TOP}
+Primary Expression
+7: {a=5, b=6, c=TOP, d=TOP}
+out[i]: {}
+curr:   {a=5, b=6, c=TOP, d=TOP}
+8: {a=5, b=6, c=TOP, d=TOP}
+out[i]: {}
+curr:   {a=5, b=6, c=TOP, d=TOP}
+Primary Expression
+9: {a=5, b=6, c=TOP, d=7}
+out[i]: {}
+curr:   {a=5, b=6, c=TOP, d=7}
+out: {a=5, b=6, c=TOP, d=7}
+
+***bb2***
+In[i]: {a=5, b=6, c=TOP, d=7}
+0: {a=5, b=6, c=TOP, d=7}
+out[i]: {}
+curr:   {a=5, b=6, c=TOP, d=7}
+1: {a=5, b=6, c=TOP, d=7}
+out[i]: {}
+curr:   {a=5, b=6, c=TOP, d=7}
+out: {a=5, b=6, c=TOP, d=7}
+
+***bb4***
+In[i]: {a=5, b=6, c=TOP, d=7}
+0: {a=5, b=6, c=TOP, d=7}
+out[i]: {}
+curr:   {a=5, b=6, c=TOP, d=7}
+1: {a=5, b=6, c=TOP, d=7}
+out[i]: {}
+curr:   {a=5, b=6, c=TOP, d=7}
+out: {a=5, b=6, c=TOP, d=7}
+
+***bb3***
+In[i]: {a=5, b=6, c=TOP, d=7}
+0: {a=5, b=6, c=TOP, d=7}
+out[i]: {}
+curr:   {a=5, b=6, c=TOP, d=7}
+out: {a=5, b=6, c=TOP, d=7}
+
+***bb5***
+In[i]: {a=5, b=6, c=TOP, d=7}
+0: {a=5, b=6, c=TOP, d=7}
+out[i]: {}
+curr:   {a=5, b=6, c=TOP, d=7}
+Primary Expression
+1: {a=5, b=6, c=11, d=7}
+out[i]: {}
+curr:   {a=5, b=6, c=11, d=7}
+Primary Expression
+2: {a=5, b=6, c=11, d=16}
+out[i]: {}
+curr:   {a=5, b=6, c=11, d=16}
+out: {a=5, b=6, c=11, d=16}
+
+***bb6***
+In[i]: {a=5, b=6, c=11, d=16}
+0: {a=5, b=6, c=11, d=16}
+out[i]: {}
+curr:   {a=5, b=6, c=11, d=16}
+out: {a=5, b=6, c=11, d=16}
+
+***bb4***
+In[i]: {a=5, b=6, c=11, d=BOTTOM}
+0: {a=5, b=6, c=11, d=BOTTOM}
+out[i]: {a=5, b=6, c=TOP, d=7}
+curr:   {a=5, b=6, c=11, d=BOTTOM}
+1: {a=5, b=6, c=11, d=BOTTOM}
+out[i]: {a=5, b=6, c=TOP, d=7}
+curr:   {a=5, b=6, c=11, d=BOTTOM}
+out: {a=5, b=6, c=11, d=BOTTOM}
+
+***bb1***
+In[i]: {a=5, b=6, c=11, d=BOTTOM}
+0: {a=5, b=6, c=11, d=BOTTOM}
+out[i]: {}
+curr:   {a=5, b=6, c=11, d=BOTTOM}
+1: {a=TOP, b=6, c=11, d=BOTTOM}
+out[i]: {a=TOP}
+curr:   {a=TOP, b=6, c=11, d=BOTTOM}
+2: {a=TOP, b=TOP, c=11, d=BOTTOM}
+out[i]: {a=TOP, b=TOP}
+curr:   {a=TOP, b=TOP, c=11, d=BOTTOM}
+3: {a=TOP, b=TOP, c=TOP, d=BOTTOM}
+out[i]: {a=TOP, b=TOP, c=TOP}
+curr:   {a=TOP, b=TOP, c=TOP, d=BOTTOM}
+4: {a=TOP, b=TOP, c=TOP, d=TOP}
+5: {a=TOP, b=TOP, c=TOP, d=TOP}
+Primary Expression
+6: {a=5, b=TOP, c=TOP, d=TOP}
+Primary Expression
+7: {a=5, b=6, c=TOP, d=TOP}
+8: {a=5, b=6, c=TOP, d=TOP}
+Primary Expression
+9: {a=5, b=6, c=TOP, d=7}
+out: {a=5, b=6, c=TOP, d=7}
+
+***bb2***
+In[i]: {a=5, b=6, c=TOP, d=7}
+0: {a=5, b=6, c=TOP, d=7}
+1: {a=5, b=6, c=TOP, d=7}
+out: {a=5, b=6, c=TOP, d=7}
+
+***bb4***
+In[i]: {a=5, b=6, c=11, d=BOTTOM}
+0: {a=5, b=6, c=11, d=BOTTOM}
+1: {a=5, b=6, c=11, d=BOTTOM}
+out: {a=5, b=6, c=11, d=BOTTOM}
+
+***bb3***
+In[i]: {a=5, b=6, c=11, d=BOTTOM}
+0: {a=5, b=6, c=11, d=BOTTOM}
+out[i]: {a=5, b=6, c=TOP, d=7}
+curr:   {a=5, b=6, c=11, d=BOTTOM}
+out: {a=5, b=6, c=11, d=BOTTOM}
+
+***bb5***
+In[i]: {a=5, b=6, c=11, d=BOTTOM}
+0: {a=5, b=6, c=11, d=BOTTOM}
+out[i]: {a=5, b=6, c=TOP, d=7}
+curr:   {a=5, b=6, c=11, d=BOTTOM}
+Primary Expression
+1: {a=5, b=6, c=11, d=BOTTOM}
+out[i]: {a=5, b=6, c=11, d=7}
+curr:   {a=5, b=6, c=11, d=BOTTOM}
+Primary Expression
+2: {a=5, b=6, c=11, d=16}
+out: {a=5, b=6, c=11, d=16}
+
+***bb6***
+In[i]: {a=5, b=6, c=11, d=16}
+0: {a=5, b=6, c=11, d=16}
+out: {a=5, b=6, c=11, d=16}
+
+***bb4***
+In[i]: {a=5, b=6, c=11, d=BOTTOM}
+0: {a=5, b=6, c=11, d=BOTTOM}
+1: {a=5, b=6, c=11, d=BOTTOM}
+out: {a=5, b=6, c=11, d=BOTTOM}
+
+***bb1***
+In[i]: {a=5, b=6, c=11, d=BOTTOM}
+0: {a=5, b=6, c=11, d=BOTTOM}
+1: {a=TOP, b=6, c=11, d=BOTTOM}
+2: {a=TOP, b=TOP, c=11, d=BOTTOM}
+3: {a=TOP, b=TOP, c=TOP, d=BOTTOM}
+4: {a=TOP, b=TOP, c=TOP, d=TOP}
+5: {a=TOP, b=TOP, c=TOP, d=TOP}
+Primary Expression
+6: {a=5, b=TOP, c=TOP, d=TOP}
+Primary Expression
+7: {a=5, b=6, c=TOP, d=TOP}
+8: {a=5, b=6, c=TOP, d=TOP}
+Primary Expression
+9: {a=5, b=6, c=TOP, d=7}
+out: {a=5, b=6, c=TOP, d=7}
+
+***bb2***
+In[i]: {a=5, b=6, c=TOP, d=7}
+0: {a=5, b=6, c=TOP, d=7}
+1: {a=5, b=6, c=TOP, d=7}
+out: {a=5, b=6, c=TOP, d=7}
+
+***bb4***
+In[i]: {a=5, b=6, c=11, d=BOTTOM}
+0: {a=5, b=6, c=11, d=BOTTOM}
+1: {a=5, b=6, c=11, d=BOTTOM}
+out: {a=5, b=6, c=11, d=BOTTOM}
+
+***bb3***
+In[i]: {a=5, b=6, c=11, d=BOTTOM}
+0: {a=5, b=6, c=11, d=BOTTOM}
+out: {a=5, b=6, c=11, d=BOTTOM}
+
+***bb5***
+In[i]: {a=5, b=6, c=11, d=BOTTOM}
+0: {a=5, b=6, c=11, d=BOTTOM}
+Primary Expression
+1: {a=5, b=6, c=11, d=BOTTOM}
+Primary Expression
+2: {a=5, b=6, c=11, d=16}
+out: {a=5, b=6, c=11, d=16}
+
+***bb6***
+In[i]: {a=5, b=6, c=11, d=16}
+0: {a=5, b=6, c=11, d=16}
+out: {a=5, b=6, c=11, d=16}
+
+***bb4***
+In[i]: {a=5, b=6, c=11, d=BOTTOM}
+0: {a=5, b=6, c=11, d=BOTTOM}
+1: {a=5, b=6, c=11, d=BOTTOM}
+out: {a=5, b=6, c=11, d=BOTTOM}
+
+class TC01 {
+public static void main(String[] args) {
+TestTC01 o;
+int res;
+o = new TestTC01();
+res = o.foo();
+System.out.println(res);
+}
+}
+class TestTC01 {
+boolean flag;
+public int foo() {
+int a;
+int b;
+int c;
+int d;
+boolean z;
+a = 5;
+b = 6;
+z = true;
+d = 7;
+if (z) 
+{
+c = 11;
+d = 16;
+}
+return d;
+}
+}
